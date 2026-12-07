@@ -257,7 +257,11 @@ export default function MachineDetailPage() {
         // Classify across operators so each phase follows the block's timeline.
         const reportTimeline = classifyReportTimeline(blockGroups);
         const dandoriEntries = reportTimeline
-          .filter(({ seg, isDandori }) => isDandori && !isMaintenance(seg.status))
+          .filter(({ seg, isDandori }) =>
+            isDandori &&
+            seg.status !== MACHINE_STATUS.OFF &&
+            !isMaintenance(seg.status)
+          )
           .map(({ seg, user }) => ({
             DandoriDate: toDateString(seg.start),
             DandoriStart: toTimeString(seg.start),
