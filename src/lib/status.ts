@@ -4,8 +4,8 @@ export enum MACHINE_STATUS {
   CYOKOTEI_STOP,
   DANDORI,
   SETUP,
-  PREVENTIVE_MAINTENANCE,
   UNDER_MAINTENANCE,
+  PREVENTIVE_MAINTENANCE,
 }
 
 export const statusLabel: Record<MACHINE_STATUS, string> = {
