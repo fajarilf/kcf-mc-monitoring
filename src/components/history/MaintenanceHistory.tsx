@@ -243,7 +243,12 @@ export function MaintenanceHistory() {
                           {statusLabel[row.code] ?? "Unknown"}
                         </Badge>
                       </TableCell>
-                      <TableCell>{row.userName || "—"}</TableCell>
+                      <TableCell>
+                        {row.maintenanceDetails
+                          .map((detail) => detail.maintenanceOperatorName)
+                          .filter(Boolean)
+                          .join(", ") || "—"}
+                      </TableCell>
                       <TableCell>{row.productPartName || "—"}</TableCell>
                       <TableCell>{row.productPartNo || "—"}</TableCell>
                       <TableCell className="text-right font-medium tabular-nums">
