@@ -207,28 +207,27 @@ export function MaintenanceHistory() {
                   <TableHead>Part Name</TableHead>
                   <TableHead>Part No</TableHead>
                   <TableHead className="text-right">Duration</TableHead>
-                  <TableHead>Reason</TableHead>
-                  <TableHead className="pr-6">Maintenance Details</TableHead>
+                  <TableHead className="pr-6">Reason</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {isLoading ? (
                   Array.from({ length: Math.min(pageSize, 10) }).map((_, index) => (
                     <TableRow key={index} className="hover:bg-transparent">
-                      <TableCell colSpan={9} className="px-6 py-3">
+                      <TableCell colSpan={8} className="px-6 py-3">
                         <div className="h-5 w-full animate-pulse rounded bg-muted" />
                       </TableCell>
                     </TableRow>
                   ))
                 ) : isError ? (
                   <TableRow>
-                    <TableCell colSpan={9} className="py-16 text-center text-destructive" role="alert">
+                    <TableCell colSpan={8} className="py-16 text-center text-destructive" role="alert">
                       Failed to load maintenance history. Please try again.
                     </TableCell>
                   </TableRow>
                 ) : rows.length === 0 ? (
                   <TableRow className="hover:bg-transparent">
-                    <TableCell colSpan={9} className="py-16 text-center">
+                    <TableCell colSpan={8} className="py-16 text-center">
                       <div className="flex flex-col items-center gap-2 text-muted-foreground">
                         <CheckCircle2 className="size-8 opacity-30" />
                         <p className="text-sm font-medium">No maintenance records found</p>
@@ -266,25 +265,11 @@ export function MaintenanceHistory() {
                       <TableCell className="text-right font-medium tabular-nums">
                         {formatMaintenanceDuration(row.duration)}
                       </TableCell>
-                      <TableCell className="min-w-48 whitespace-normal">
+                      <TableCell className="min-w-48 whitespace-normal pr-6">
                         {row.maintenanceDetails
                           .map((detail) => detail.reason)
                           .filter(Boolean)
                           .join("; ") || "—"}
-                      </TableCell>
-                      <TableCell className="min-w-48 max-w-sm whitespace-normal pr-6 text-muted-foreground">
-                        {row.maintenanceDetails.length > 0 ? (
-                          <ul className="space-y-2">
-                            {row.maintenanceDetails.map((detail) => (
-                              <li key={detail.id}>
-                                <span className="font-medium text-foreground">
-                                  {detail.maintenanceOperatorName || "—"}
-                                </span>
-                                {" — "}{detail.reason || "—"}
-                              </li>
-                            ))}
-                          </ul>
-                        ) : "—"}
                       </TableCell>
                     </TableRow>
                   ))
