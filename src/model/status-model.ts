@@ -4,12 +4,20 @@ import { MACHINE_STATUS } from "@/lib/status";
 
 /** A single status segment within a production group's timeline. */
 export type ProductionSegment = {
-    message: string;
+    message: string | null;
     start: string,
     end: string | null,
     status: MACHINE_STATUS,
     counter?: number | null,
-    duration: number
+    duration: number,
+    maintenanceDetails?: {
+        id: number,
+        maintenanceOperatorId: number | null,
+        maintenanceOperatorName: string | null,
+        reason: string | null,
+        createdAt: string,
+        updatedAt: string | null,
+    }[],
 };
 
 /** A production group containing segments for one operator/product combination. */

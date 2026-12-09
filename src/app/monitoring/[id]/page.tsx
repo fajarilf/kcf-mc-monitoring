@@ -278,9 +278,19 @@ export default function MachineDetailPage() {
               ProblemStart: toTimeString(seg.start),
               ProblemEnd: seg.end ? toTimeString(seg.end) : toTimeString(new Date().toISOString()),
               ProblemDuration: durationMinutes(seg.duration),
-              ProblemPIC: g.user || "-",
+              ProblemPIC: seg.status === MACHINE_STATUS.UNDER_MAINTENANCE
+                ? (seg.maintenanceDetails ?? [])
+                    .map((detail) => detail.maintenanceOperatorName)
+                    .filter(Boolean)
+                    .join(", ") || "-"
+                : g.user || "-",
               ProblemStatus: statusLabel[seg.status],
-              ProblemDescription: seg.message,
+              ProblemDescription: isMaintenance(seg.status)
+                ? (seg.maintenanceDetails ?? [])
+                    .map((detail) => detail.reason)
+                    .filter(Boolean)
+                    .join("; ") || "-"
+                : seg.message ?? "",
             })),
         );
 
