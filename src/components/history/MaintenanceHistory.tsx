@@ -255,10 +255,12 @@ export function MaintenanceHistory() {
                         </Badge>
                       </TableCell>
                       <TableCell>
-                        {row.maintenanceDetails
-                          .map((detail) => detail.maintenanceOperatorName)
-                          .filter(Boolean)
-                          .join(", ") || "—"}
+                        {row.code === MACHINE_STATUS.PREVENTIVE_MAINTENANCE
+                          ? row.userName || "—"
+                          : row.maintenanceDetails
+                              .map((detail) => detail.maintenanceOperatorName)
+                              .filter(Boolean)
+                              .join(", ") || "—"}
                       </TableCell>
                       <TableCell>{row.productPartName || "—"}</TableCell>
                       <TableCell>{row.productPartNo || "—"}</TableCell>

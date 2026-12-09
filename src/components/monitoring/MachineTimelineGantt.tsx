@@ -50,6 +50,27 @@ function countDandoriOccurrences(
   return count;
 }
 
+function countMaintenanceOccurrences(
+  segments: { status: MACHINE_STATUS; startMs: number }[],
+): Map<MACHINE_STATUS, number> {
+  const sorted = [...segments].sort((a, b) => a.startMs - b.startMs);
+  const counts = new Map<MACHINE_STATUS, number>();
+  let previousStatus: MACHINE_STATUS | undefined;
+
+  for (const segment of sorted) {
+    if (segment.status === MACHINE_STATUS.OFF) continue;
+    const isMaintenance =
+      segment.status === MACHINE_STATUS.UNDER_MAINTENANCE ||
+      segment.status === MACHINE_STATUS.PREVENTIVE_MAINTENANCE;
+    if (isMaintenance && segment.status !== previousStatus) {
+      counts.set(segment.status, (counts.get(segment.status) ?? 0) + 1);
+    }
+    previousStatus = segment.status;
+  }
+
+  return counts;
+}
+
 function formatClock(h: number, addSecond: boolean = true): string {
   const wrapped = ((h % 24) + 24) % 24;
   const hh = Math.floor(wrapped);
@@ -237,9 +258,7 @@ export function MachineTimelineGantt({ machineId, startDate, endDate, selectedPa
         if (segStartMs >= windowEndMs || segEndMs <= windowStartMs) continue;
         const minutes = seg.duration / 60;
         if (minutes <= 0) continue;
-        if (seg.status === MACHINE_STATUS.DANDORI || seg.status === MACHINE_STATUS.RUNNING) {
-          countingSegments.push({ status: seg.status, startMs: segStartMs, endMs: segEndMs });
-        }
+        countingSegments.push({ status: seg.status, startMs: segStartMs, endMs: segEndMs });
         const existing = summary.get(seg.status) ?? { totalMinutes: 0, count: 0 };
         summary.set(seg.status, {
           totalMinutes: existing.totalMinutes + minutes,
@@ -250,6 +269,10 @@ export function MachineTimelineGantt({ machineId, startDate, endDate, selectedPa
     const dandoriSummary = summary.get(MACHINE_STATUS.DANDORI);
     if (dandoriSummary) {
       dandoriSummary.count = countDandoriOccurrences(countingSegments);
+    }
+    for (const [status, count] of countMaintenanceOccurrences(countingSegments)) {
+      const maintenanceSummary = summary.get(status);
+      if (maintenanceSummary) maintenanceSummary.count = count;
     }
     return summary;
   }, [timelineData?.data, product, chartNow, windowStartMs, windowHours]);
