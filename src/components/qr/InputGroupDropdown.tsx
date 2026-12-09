@@ -34,6 +34,7 @@ const DEFAULT_TYPE = values[0];
 
 export function InputGroupDropdown({ onValueChange }: Props) {
     const inputRef = useRef<HTMLInputElement>(null);
+    const activeTypeIdRef = useRef(DEFAULT_TYPE.id);
     const [selectedType, setSelectedType] = useState<DropdownValue>(DEFAULT_TYPE);
     const [user, setUser] = useState<UserData | null>(null);
     const [product, setProduct] = useState<ProductData | null>(null);
@@ -60,6 +61,7 @@ export function InputGroupDropdown({ onValueChange }: Props) {
         : userData?.data;
 
     const handleTypeChange = (type: DropdownValue) => {
+        activeTypeIdRef.current = type.id;
         setSelectedType(type);
         // Switching type clears any previously chosen operator/typed value so
         // the parent does not keep receiving a stale selection.
@@ -77,6 +79,7 @@ export function InputGroupDropdown({ onValueChange }: Props) {
                     items={users}
                     value={user}
                     onValueChange={(data) => {
+                        if (activeTypeIdRef.current !== selectedType.id) return;
                         setUser(data);
                         onValueChange(data ? `${selectedType.prefix}${data.name}` : undefined);
                         if (data) setTimeout(() => inputRef.current?.blur(), 0);
@@ -90,6 +93,7 @@ export function InputGroupDropdown({ onValueChange }: Props) {
                         className="rounded-sm border-none flex-1"
                         placeholder="Select an User"
                         onFocus={() => {
+                            if (activeTypeIdRef.current !== selectedType.id) return;
                             if (user) {
                                 setUser(null);
                                 setSearchUser(undefined);
@@ -113,6 +117,7 @@ export function InputGroupDropdown({ onValueChange }: Props) {
                     items={productData?.data}
                     value={product}
                     onValueChange={(data) => {
+                        if (activeTypeIdRef.current !== selectedType.id) return;
                         setProduct(data);
                         onValueChange(data ? `${data.partNo}: ${data.partName}` : undefined);
                         if (data) setTimeout(() => inputRef.current?.blur(), 0);
@@ -126,6 +131,7 @@ export function InputGroupDropdown({ onValueChange }: Props) {
                         className="rounded-sm border-none flex-1"
                         placeholder="Select a Product"
                         onFocus={() => {
+                            if (activeTypeIdRef.current !== selectedType.id) return;
                             if (product) {
                                 setProduct(null);
                                 setSearchProduct(undefined);

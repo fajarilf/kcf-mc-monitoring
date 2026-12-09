@@ -114,7 +114,7 @@ export function MachineCard({ machine }: { machine: MachineData }) {
           accent.glow,
         )}
       />
-      <CardHeader className="relative flex flex-row items-start justify-between gap-2 pl-5">
+      <CardHeader className="relative flex flex-row flex-wrap items-start justify-between gap-2 pl-5">
         <div className="flex flex-col">
           <div className="flex items-center gap-2">
             <span
@@ -129,7 +129,7 @@ export function MachineCard({ machine }: { machine: MachineData }) {
         </div>
         <Badge
           variant="outline"
-          className={cn("border", statusColorClass[cardDetail?.status ?? MACHINE_STATUS.OFF])}
+          className={cn("max-w-full h-auto min-h-5 whitespace-normal wrap-anywhere text-left border", statusColorClass[cardDetail?.status ?? MACHINE_STATUS.OFF])}
         >
           {cardDetail?.status === MACHINE_STATUS.UNDER_MAINTENANCE && cardDetail.maintenance_operator?.trim()
             ? `UNDER MAINTENANCE by ${cardDetail.maintenance_operator.trim()}`

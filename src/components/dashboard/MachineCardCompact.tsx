@@ -105,7 +105,7 @@ export function MachineCardCompact({ machine }: { machine: MachineData }) {
           accent.glow,
         )}
       />
-      <CardHeader className="relative flex flex-row items-start justify-between gap-2 px-3 pt-2.5 pb-0">
+      <CardHeader className="relative flex flex-row flex-wrap items-start justify-between gap-2 px-3 pt-2.5 pb-0">
         <div className="flex items-center gap-1.5">
           <span
             className={cn(
@@ -117,7 +117,7 @@ export function MachineCardCompact({ machine }: { machine: MachineData }) {
         </div>
         <Badge
           variant="outline"
-          className={cn("border text-[10px] px-1.5 py-0", statusColorClass[cardDetail?.status ?? MACHINE_STATUS.OFF])}
+          className={cn("max-w-full h-auto min-h-5 whitespace-normal wrap-anywhere text-left border text-[10px] px-1.5 py-0", statusColorClass[cardDetail?.status ?? MACHINE_STATUS.OFF])}
         >
           {cardDetail?.status === MACHINE_STATUS.UNDER_MAINTENANCE && cardDetail.maintenance_operator?.trim()
             ? `UNDER MAINTENANCE by ${cardDetail.maintenance_operator.trim()}`
