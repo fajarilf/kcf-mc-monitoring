@@ -98,7 +98,9 @@ export const GanttBarChart = memo(function GanttBarChart({
         for (const segment of row.segments) {
           if (
             segment.status === MACHINE_STATUS.OFF ||
-            segment.status === MACHINE_STATUS.DANDORI
+            segment.status === MACHINE_STATUS.DANDORI ||
+            segment.status === MACHINE_STATUS.UNDER_MAINTENANCE ||
+            segment.status === MACHINE_STATUS.PREVENTIVE_MAINTENANCE
           ) continue;
 
           const duration = Math.max(
@@ -134,7 +136,12 @@ export const GanttBarChart = memo(function GanttBarChart({
       let totalMin = 0;
       for (const g of m.production) {
         for (const seg of g.timeline) {
-          if (seg.status === MACHINE_STATUS.DANDORI || seg.status === MACHINE_STATUS.OFF) continue;
+          if (
+            seg.status === MACHINE_STATUS.DANDORI ||
+            seg.status === MACHINE_STATUS.OFF ||
+            seg.status === MACHINE_STATUS.UNDER_MAINTENANCE ||
+            seg.status === MACHINE_STATUS.PREVENTIVE_MAINTENANCE
+          ) continue;
           const minutes = seg.duration / 60;
           if (minutes <= 0) continue;
           totalMin += minutes;
