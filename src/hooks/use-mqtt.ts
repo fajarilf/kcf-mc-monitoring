@@ -94,10 +94,16 @@ export function useMqttJson<T>(
       // PLC/embedded publishers leave raw control bytes in fixed-width
       // string fields (STX, NUL padding, ...) — an unescaped control char
       // inside a JSON string makes JSON.parse throw. Strip C0 controls
-      // (keeping tab/CR/LF) and a leading BOM before parsing.
+      // and a leading BOM; escape tab/CR/LF only inside quoted strings.
       const raw = message.text
         .replace(/^\uFEFF/, "")
-        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "")
+        .replace(/"(?:[^"\\]|\\[\s\S])*"/g, (quoted) =>
+          quoted
+            .replace(/\r/g, "\\r")
+            .replace(/\n/g, "\\n")
+            .replace(/\t/g, "\\t"),
+        );
       try {
         data = JSON.parse(raw) as T;
       } catch {
